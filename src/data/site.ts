@@ -5,7 +5,7 @@ export const site = {
   tagline: 'Educação em conexão',
   url: 'https://ponte.wilbetech.com.br',
   description:
-    'A Ponte é um mentor pedagógico com inteligência artificial para famílias que educam os filhos em casa. Quem ensina são os pais; a Ponte orienta, organiza e acompanha.',
+    'A Ponte é um mentor pedagógico para famílias que educam os filhos em casa. Quem ensina são os pais; a Ponte orienta, organiza e acompanha.',
   cta: {
     label: 'Quero conhecer a Ponte',
     href: '#conhecer',

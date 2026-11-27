@@ -6,7 +6,7 @@ import { site } from '@/data/site'
 const principios = [
   {
     titulo: 'O vínculo é o centro',
-    texto: 'A tecnologia existe para aproximar pais e filhos. Nunca para ficar entre eles.',
+    texto: 'A Ponte existe para aproximar pais e filhos. Nunca para ficar entre eles.',
     cor: 'bg-laranja text-cacau',
   },
   {
@@ -89,7 +89,7 @@ export default function Home() {
           </Reveal>
           <Reveal delay={0.18}>
             <p className="mt-10 max-w-xl text-pretty text-lg leading-relaxed text-creme/85 sm:text-xl">
-              A Ponte é um mentor pedagógico com inteligência artificial para famílias que educam os filhos em casa.
+              A Ponte é um mentor pedagógico para famílias que educam os filhos em casa.
               Quem ensina são vocês. A Ponte caminha ao lado.
             </p>
           </Reveal>
@@ -112,14 +112,14 @@ export default function Home() {
           <div className="space-y-6 text-lg leading-relaxed text-cacau/85">
             <Reveal delay={0.1}>
               <p className="text-pretty">
-                Inspirada na Escola da Ponte, a Ponte parte de uma ideia simples: cada criança tem a sua própria
-                maneira de aprender. E ninguém conhece essa criança melhor do que a própria família.
+                A Ponte parte de uma ideia simples: cada criança tem a sua própria maneira de aprender. E ninguém
+                conhece essa criança melhor do que a própria família.
               </p>
             </Reveal>
             <Reveal delay={0.18}>
               <p className="text-pretty">
                 Por isso a Ponte não substitui os pais. Ela trabalha nos bastidores, como um tutor pedagógico que
-                acompanha a família todos os dias, conectando tecnologia, conhecimento e autonomia.
+                acompanha a família todos os dias, conectando conhecimento, vínculo e autonomia.
               </p>
             </Reveal>
           </div>
@@ -175,7 +175,7 @@ export default function Home() {
       {/* Inspirações */}
       <section className="mx-auto max-w-7xl px-6 py-24 sm:px-10 sm:py-32">
         <Reveal>
-          <p className="mb-6 text-label uppercase text-pessego">De onde vem a ideia</p>
+          <p className="mb-6 text-label uppercase text-pessego">Como pensamos</p>
         </Reveal>
         <Reveal delay={0.05}>
           <h2 className="mb-14 max-w-3xl font-display text-display-lg uppercase sm:mb-20">
@@ -184,19 +184,17 @@ export default function Home() {
         </Reveal>
         <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
           <Reveal className="border-t border-creme/20 pt-8">
-            <h3 className="font-display text-4xl uppercase text-laranja">Escola da Ponte</h3>
-            <p className="mt-2 text-sm uppercase tracking-[0.14em] text-creme/60">José Pacheco · Portugal</p>
+            <h3 className="font-display text-4xl uppercase text-laranja">Acompanhar de perto</h3>
             <p className="mt-6 text-pretty text-lg leading-relaxed text-creme/85">
-              Um tutor que acompanha cada aprendiz de perto, autonomia responsável e solidária, aprendizagem por
-              projetos e avaliação contínua. E uma convicção: todos aprendem uns com os outros.
+              Aprender é um caminho feito todos os dias, com alguém por perto. Autonomia responsável e solidária,
+              descobertas a partir de projetos, avaliação contínua. E uma convicção: todos aprendem uns com os outros.
             </p>
           </Reveal>
           <Reveal delay={0.1} className="border-t border-creme/20 pt-8">
-            <h3 className="font-display text-4xl uppercase text-laranja">A Era do Diamante</h3>
-            <p className="mt-2 text-sm uppercase tracking-[0.14em] text-creme/60">Neal Stephenson · ficção</p>
+            <h3 className="font-display text-4xl uppercase text-laranja">Crescer junto</h3>
             <p className="mt-6 text-pretty text-lg leading-relaxed text-creme/85">
-              No livro, um tutor se adapta à criança e cresce com ela. A Ponte inverte essa história: a inteligência
-              artificial fica nos bastidores, e quem está ao lado da criança são os pais.
+              Cada criança tem o seu ritmo, e o caminho se adapta a ela e cresce com ela. A Ponte fica nos
+              bastidores, para que quem esteja ao lado da criança sejam sempre os pais.
             </p>
           </Reveal>
         </div>
