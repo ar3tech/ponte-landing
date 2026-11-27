@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next'
 import { Anton, Figtree } from 'next/font/google'
+import { SmoothScroll } from '@/components/SmoothScroll'
 import { site } from '@/data/site'
 import './globals.css'
 
@@ -36,7 +37,10 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="pt-BR" className={`${display.variable} ${sans.variable}`}>
-      <body className="bg-cacau font-sans text-creme antialiased">{children}</body>
+      <body className="bg-cacau font-sans text-creme antialiased">
+        <SmoothScroll />
+        {children}
+      </body>
     </html>
   )
 }

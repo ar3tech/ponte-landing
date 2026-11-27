@@ -1,4 +1,9 @@
+import { HeroLogo } from '@/components/HeroLogo'
+import { Lines } from '@/components/Lines'
 import { Logo } from '@/components/Logo'
+import { Marquee } from '@/components/Marquee'
+import { Parallax } from '@/components/Parallax'
+import { ScrollWords } from '@/components/ScrollWords'
 import { Reveal } from '@/components/Reveal'
 import { Halftone, ShapeCluster } from '@/components/Shapes'
 import { site } from '@/data/site'
@@ -55,60 +60,66 @@ function CtaButton({ variant = 'laranja', className = '' }: { variant?: 'laranja
 export default function Home() {
   return (
     <main>
-      {/* Topo */}
-      <header className="mx-auto flex max-w-7xl items-center justify-between px-6 py-6 sm:px-10">
-        <a href="#" aria-label="Ponte, início" className="text-creme">
-          <Logo className="h-8 w-auto sm:h-9" />
-        </a>
+      {/* Topo fixo */}
+      <header className="pointer-events-none fixed inset-x-0 top-0 z-50 flex items-center justify-end px-6 py-6 sm:px-10">
         <a
           href={site.cta.href}
-          className="rounded-full border border-creme/30 px-5 py-2.5 text-sm font-semibold transition-colors hover:border-laranja hover:bg-laranja hover:text-cacau"
+          className="pointer-events-auto rounded-full bg-cacau/70 px-5 py-2.5 text-sm font-semibold text-creme ring-1 ring-creme/25 backdrop-blur transition-colors hover:bg-laranja hover:text-cacau hover:ring-laranja"
         >
           Quero conhecer
         </a>
       </header>
 
-      {/* Hero */}
-      <section className="relative mx-auto max-w-7xl overflow-hidden px-6 pb-24 pt-12 sm:px-10 sm:pb-32 sm:pt-20">
-        <ShapeCluster
-          viewBox="0 0 500 420"
-          className="pointer-events-none absolute -right-24 top-10 w-[70vw] max-w-[640px] opacity-90 sm:-right-10 lg:right-0"
-          shapes={[
-            { points: '30,170 300,120 296,380 0,420', color: '#EFC7A4' },
-            { points: '200,60 440,0 500,25 420,300 190,215', color: '#F37F69', opacity: 0.88 },
+      {/* Abertura: logo grande */}
+      <h1 className="sr-only">Ponte — {site.tagline}</h1>
+      <HeroLogo tagline={site.tagline} />
+
+      {/* Frase principal */}
+      <section className="relative mx-auto max-w-7xl px-6 pb-28 pt-8 sm:px-10 sm:pb-40">
+        <ScrollWords
+          className="font-display text-[clamp(2.75rem,8.5vw,8rem)] uppercase leading-[0.95] text-creme"
+          tokens={[
+            'Aprender',
+            { shape: 'quad', color: '#FF773D' },
+            'é',
+            'criar',
+            'pontes',
+            { shape: 'pipa', color: '#EFC7A4' },
+            'entre',
+            'pais,',
+            'filhos',
+            { shape: 'seta', color: '#DB443A' },
+            'e',
+            'o',
+            'mundo.',
           ]}
         />
-        <div className="relative">
+        <div className="mt-16 grid gap-10 sm:mt-24 lg:grid-cols-[1fr_1fr] lg:items-end">
           <Reveal>
-            <p className="mb-8 text-label uppercase text-pessego">{site.tagline}</p>
-          </Reveal>
-          <Reveal delay={0.08}>
-            <h1 className="max-w-5xl font-display text-display-hero uppercase text-creme">
-              Aprender é criar pontes.
-            </h1>
-          </Reveal>
-          <Reveal delay={0.18}>
-            <p className="mt-10 max-w-xl text-pretty text-lg leading-relaxed text-creme/85 sm:text-xl">
-              A Ponte é um mentor pedagógico para famílias que educam os filhos em casa.
-              Quem ensina são vocês. A Ponte caminha ao lado.
+            <p className="max-w-xl text-pretty text-lg leading-relaxed text-creme/85 sm:text-xl">
+              A Ponte é um mentor pedagógico para famílias que educam os filhos em casa. Quem ensina são vocês. A
+              Ponte caminha ao lado.
             </p>
           </Reveal>
-          <Reveal delay={0.26}>
-            <CtaButton className="mt-10" />
+          <Reveal delay={0.1} className="lg:justify-self-end">
+            <CtaButton />
           </Reveal>
         </div>
       </section>
 
       {/* Uma nova forma de aprender */}
-      <section className="bg-creme text-cacau">
-        <div className="mx-auto grid max-w-7xl gap-12 px-6 py-24 sm:px-10 sm:py-32 lg:grid-cols-[1.3fr_1fr] lg:items-end">
-          <Reveal>
-            <h2 className="font-display text-display-xl uppercase">
-              Uma nova forma
-              <br />
-              de aprender.
-            </h2>
-          </Reveal>
+      <section className="relative overflow-hidden bg-creme text-cacau">
+        <Parallax speed={140} rotate={10} className="pointer-events-none absolute -right-16 -top-10 w-[46vw] max-w-[460px] opacity-90">
+          <ShapeCluster
+            viewBox="0 0 500 420"
+            shapes={[
+              { points: '30,170 300,120 296,380 0,420', color: '#EFC7A4' },
+              { points: '200,60 440,0 500,25 420,300 190,215', color: '#F37F69', opacity: 0.85 },
+            ]}
+          />
+        </Parallax>
+        <div className="relative mx-auto grid max-w-7xl gap-12 px-6 py-24 sm:px-10 sm:py-36 lg:grid-cols-[1.3fr_1fr] lg:items-end">
+          <Lines lines={['Uma nova forma', 'de aprender.']} className="font-display text-display-xl uppercase" />
           <div className="space-y-6 text-lg leading-relaxed text-cacau/85">
             <Reveal delay={0.1}>
               <p className="text-pretty">
@@ -129,13 +140,10 @@ export default function Home() {
       {/* Princípios */}
       <section className="mx-auto max-w-7xl px-6 py-24 sm:px-10 sm:py-32">
         <div className="mb-14 flex flex-col gap-6 sm:mb-20 lg:flex-row lg:items-end lg:justify-between">
-          <Reveal>
-            <h2 className="font-display text-display-lg uppercase">
-              Lúdica, sem ser infantil.
-              <br />
-              Confiável, sem ser rígida.
-            </h2>
-          </Reveal>
+          <Lines
+            lines={['Lúdica, sem ser infantil.', 'Confiável, sem ser rígida.']}
+            className="font-display text-display-lg uppercase"
+          />
           <Reveal delay={0.1}>
             <p className="max-w-sm text-lg leading-relaxed text-creme/75">
               Seis princípios guiam tudo o que a Ponte faz.
@@ -156,20 +164,20 @@ export default function Home() {
       </section>
 
       {/* Faixa de impacto */}
-      <section className="relative overflow-hidden bg-black py-24 sm:py-36">
-        <Halftone className="pointer-events-none absolute -right-10 top-1/2 w-[55vw] max-w-[520px] -translate-y-1/2 opacity-25" color="#FFF5E8" id="ht-faixa" />
-        <div className="relative px-6 sm:px-10">
-          <Reveal>
-            <p className="mx-auto max-w-7xl font-display text-[clamp(1.75rem,4.5vw,4rem)] uppercase leading-none text-pessego">
-              Pequenas formas.
-            </p>
-          </Reveal>
-          <Reveal delay={0.1}>
-            <p className="whitespace-nowrap text-center font-display text-[clamp(3.5rem,13vw,13rem)] uppercase leading-[0.9] text-creme">
-              Grandes conexões
-            </p>
-          </Reveal>
-        </div>
+      <section className="relative overflow-hidden bg-black py-20 sm:py-28" aria-label="Pequenas formas. Grandes conexões.">
+        <Parallax speed={80} className="pointer-events-none absolute -right-10 top-0 w-[55vw] max-w-[520px] opacity-25">
+          <Halftone color="#FFF5E8" id="ht-faixa" />
+        </Parallax>
+        <Marquee className="relative font-display text-[clamp(3.5rem,11vw,11rem)] uppercase leading-[1.15] text-creme" baseSpeed={1.6}>
+          <span className="px-[0.25em] text-pessego">Pequenas formas</span>
+          <svg viewBox="0 0 96 100" className="h-[0.6em] w-[0.6em]" aria-hidden="true">
+            <polygon points="4,20 92,4 86,84 0,96" fill="#FF773D" />
+          </svg>
+          <span className="px-[0.25em]">Grandes conexões</span>
+          <svg viewBox="0 0 96 100" className="h-[0.6em] w-[0.6em]" aria-hidden="true">
+            <polygon points="30,0 96,18 76,96 0,70" fill="#DB443A" />
+          </svg>
+        </Marquee>
       </section>
 
       {/* Inspirações */}
@@ -177,11 +185,10 @@ export default function Home() {
         <Reveal>
           <p className="mb-6 text-label uppercase text-pessego">Como pensamos</p>
         </Reveal>
-        <Reveal delay={0.05}>
-          <h2 className="mb-14 max-w-3xl font-display text-display-lg uppercase sm:mb-20">
-            O conhecimento nasce das conexões.
-          </h2>
-        </Reveal>
+        <Lines
+          lines={['O conhecimento', 'nasce das conexões.']}
+          className="mb-14 max-w-4xl font-display text-display-lg uppercase sm:mb-20"
+        />
         <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
           <Reveal className="border-t border-creme/20 pt-8">
             <h3 className="font-display text-4xl uppercase text-laranja">Acompanhar de perto</h3>
@@ -204,11 +211,7 @@ export default function Home() {
       <section className="bg-pessego text-cacau">
         <div className="mx-auto grid max-w-7xl gap-12 px-6 py-24 sm:px-10 sm:py-32 lg:grid-cols-2 lg:items-center">
           <div>
-            <Reveal>
-              <h2 className="font-display text-display-lg uppercase">
-                Para famílias que educam em casa.
-              </h2>
-            </Reveal>
+            <Lines lines={['Para famílias', 'que educam em casa.']} className="font-display text-display-lg uppercase" />
             <Reveal delay={0.1}>
               <p className="mt-8 max-w-lg text-pretty text-lg leading-relaxed text-cacau/85">
                 A Ponte começa pelos primeiros passos: alfabetização e matemática, para crianças de 5 a 8 anos,
@@ -217,28 +220,23 @@ export default function Home() {
               </p>
             </Reveal>
           </div>
-          <ShapeCluster
-            viewBox="0 0 500 360"
-            className="mx-auto w-full max-w-md"
-            shapes={[
-              { points: '20,60 280,30 250,300 0,330', color: '#38241F' },
-              { points: '220,120 470,90 500,320 260,360', color: '#FF773D', opacity: 0.92 },
-              { points: '300,0 420,20 400,140 290,110', color: '#DB443A', opacity: 0.9 },
-            ]}
-          />
+          <Parallax speed={70} rotate={6} className="mx-auto w-full max-w-md">
+            <ShapeCluster
+              viewBox="0 0 500 360"
+              shapes={[
+                { points: '20,60 280,30 250,300 0,330', color: '#38241F' },
+                { points: '220,120 470,90 500,320 260,360', color: '#FF773D', opacity: 0.92 },
+                { points: '300,0 420,20 400,140 290,110', color: '#DB443A', opacity: 0.9 },
+              ]}
+            />
+          </Parallax>
         </div>
       </section>
 
       {/* Chamada final */}
       <section id="conhecer" className="relative overflow-hidden bg-laranja text-telha">
         <div className="mx-auto max-w-7xl px-6 py-28 sm:px-10 sm:py-40">
-          <Reveal>
-            <h2 className="font-display text-display-xl uppercase">
-              Vamos criar
-              <br />
-              essa ponte juntos?
-            </h2>
-          </Reveal>
+          <Lines lines={['Vamos criar', 'essa ponte juntos?']} className="font-display text-display-xl uppercase" />
           <Reveal delay={0.1}>
             <p className="mt-8 max-w-xl text-pretty text-lg leading-relaxed text-telha/90 sm:text-xl">
               Se você educa seus filhos em casa e quer saber mais sobre a Ponte, fale com a gente.
