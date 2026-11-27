@@ -1,0 +1,36 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: #38241f;
+    color: #fff5e8;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: #ff773d;
+    color: #38241f;
+  }
+
+  :focus-visible {
+    outline: 3px solid #ff773d;
+    outline-offset: 3px;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .text-pretty {
+    text-wrap: pretty;
+  }
+}
