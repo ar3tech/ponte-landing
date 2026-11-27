@@ -1,4 +1,5 @@
 import { Logo } from '@/components/Logo'
+import { LogoInteractive } from '@/components/LogoInteractive'
 import { Reveal } from '@/components/Reveal'
 import { Halftone, ShapeCluster } from '@/components/Shapes'
 import { site } from '@/data/site'
@@ -55,21 +56,28 @@ function CtaButton({ variant = 'laranja', className = '' }: { variant?: 'laranja
 export default function Home() {
   return (
     <main>
-      {/* Topo */}
-      <header className="mx-auto flex max-w-7xl items-center justify-between px-6 py-6 sm:px-10">
-        <a href="#" aria-label="Ponte, início" className="text-creme">
-          <Logo className="h-8 w-auto sm:h-9" />
-        </a>
+      {/* Abertura: logo grande e interativo */}
+      <section className="relative flex min-h-[100svh] touch-pan-y select-none flex-col items-center justify-center overflow-hidden px-6">
         <a
           href={site.cta.href}
-          className="rounded-full border border-creme/30 px-5 py-2.5 text-sm font-semibold transition-colors hover:border-laranja hover:bg-laranja hover:text-cacau"
+          className="absolute right-6 top-6 rounded-full border border-creme/30 px-5 py-2.5 text-sm font-semibold transition-colors hover:border-laranja hover:bg-laranja hover:text-cacau sm:right-10"
         >
           Quero conhecer
         </a>
-      </header>
+        <h1 className="sr-only">Ponte — {site.tagline}</h1>
+        <LogoInteractive className="w-full max-w-[1100px] text-creme" />
+        <p className="mt-6 text-center text-xl text-pessego sm:mt-8 sm:text-3xl">{site.tagline}</p>
+        <a
+          href="#inicio"
+          aria-label="Descer para o conteúdo"
+          className="absolute bottom-8 left-1/2 -translate-x-1/2 text-label uppercase text-creme/50 transition-colors hover:text-laranja"
+        >
+          Role para conhecer ↓
+        </a>
+      </section>
 
       {/* Hero */}
-      <section className="relative mx-auto max-w-7xl overflow-hidden px-6 pb-24 pt-12 sm:px-10 sm:pb-32 sm:pt-20">
+      <section id="inicio" className="relative mx-auto max-w-7xl overflow-hidden px-6 pb-24 pt-12 sm:px-10 sm:pb-32 sm:pt-20">
         <ShapeCluster
           viewBox="0 0 500 420"
           className="pointer-events-none absolute -right-24 top-10 w-[70vw] max-w-[640px] opacity-90 sm:-right-10 lg:right-0"
@@ -79,13 +87,10 @@ export default function Home() {
           ]}
         />
         <div className="relative">
-          <Reveal>
-            <p className="mb-8 text-label uppercase text-pessego">{site.tagline}</p>
-          </Reveal>
           <Reveal delay={0.08}>
-            <h1 className="max-w-5xl font-display text-display-hero uppercase text-creme">
+            <h2 className="max-w-5xl font-display text-display-hero uppercase text-creme">
               Aprender é criar pontes.
-            </h1>
+            </h2>
           </Reveal>
           <Reveal delay={0.18}>
             <p className="mt-10 max-w-xl text-pretty text-lg leading-relaxed text-creme/85 sm:text-xl">
