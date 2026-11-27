@@ -46,6 +46,8 @@ function CtaButton({ className = '' }: { className?: string }) {
   return (
     <a
       href={site.cta.href}
+      target="_blank"
+      rel="noopener noreferrer"
       className={`inline-flex items-center gap-3 rounded-full bg-laranja px-7 py-4 text-base font-semibold text-cacau transition-colors duration-300 ease-out hover:bg-cacau hover:text-creme sm:text-lg ${className}`}
     >
       {site.cta.label}
@@ -66,6 +68,8 @@ export default function Home() {
         </a>
         <a
           href={site.cta.href}
+          target="_blank"
+          rel="noopener noreferrer"
           className="rounded-full border border-cacau/25 px-5 py-2.5 text-sm font-semibold transition-colors hover:border-laranja hover:bg-laranja"
         >
           Quero conhecer
