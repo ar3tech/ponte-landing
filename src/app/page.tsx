@@ -1,4 +1,3 @@
-import { HeroLogo } from '@/components/HeroLogo'
 import { Lines } from '@/components/Lines'
 import { Logo } from '@/components/Logo'
 import { Marquee } from '@/components/Marquee'
@@ -60,51 +59,77 @@ function CtaButton({ variant = 'laranja', className = '' }: { variant?: 'laranja
 export default function Home() {
   return (
     <main>
-      {/* Topo fixo */}
-      <header className="pointer-events-none fixed inset-x-0 top-0 z-50 flex items-center justify-end px-6 py-6 sm:px-10">
+      {/* Topo */}
+      <header className="relative z-10 mx-auto flex max-w-7xl items-center justify-between px-6 py-6 sm:px-10">
+        <a href="#" aria-label="Ponte, início" className="text-creme">
+          <Logo className="h-8 w-auto sm:h-9" />
+        </a>
         <a
           href={site.cta.href}
-          className="pointer-events-auto rounded-full bg-cacau/70 px-5 py-2.5 text-sm font-semibold text-creme ring-1 ring-creme/25 backdrop-blur transition-colors hover:bg-laranja hover:text-cacau hover:ring-laranja"
+          className="rounded-full border border-creme/30 px-5 py-2.5 text-sm font-semibold transition-colors hover:border-laranja hover:bg-laranja hover:text-cacau"
         >
           Quero conhecer
         </a>
       </header>
 
-      {/* Abertura: logo grande */}
-      <h1 className="sr-only">Ponte — {site.tagline}</h1>
-      <HeroLogo tagline={site.tagline} />
-
-      {/* Frase principal */}
-      <section className="relative mx-auto max-w-7xl px-6 pb-28 pt-8 sm:px-10 sm:pb-40">
-        <ScrollWords
-          className="font-display text-[clamp(2.75rem,8.5vw,8rem)] uppercase leading-[0.95] text-creme"
-          tokens={[
-            'Aprender',
-            { shape: 'quad', color: '#FF773D' },
-            'é',
-            'criar',
-            'pontes',
-            { shape: 'pipa', color: '#EFC7A4' },
-            'entre',
-            'pais,',
-            'filhos',
-            { shape: 'seta', color: '#DB443A' },
-            'e',
-            'o',
-            'mundo.',
-          ]}
-        />
-        <div className="mt-16 grid gap-10 sm:mt-24 lg:grid-cols-[1fr_1fr] lg:items-end">
+      {/* Abertura */}
+      <section className="relative mx-auto max-w-7xl overflow-x-clip px-6 pb-24 pt-12 sm:px-10 sm:pb-32 sm:pt-20">
+        <Parallax speed={90} rotate={8} className="pointer-events-none absolute -right-24 top-6 w-[70vw] max-w-[640px] opacity-90 sm:-right-10 lg:right-0">
+          <ShapeCluster
+            viewBox="0 0 500 420"
+            shapes={[
+              { points: '30,170 300,120 296,380 0,420', color: '#EFC7A4' },
+              { points: '200,60 440,0 500,25 420,300 190,215', color: '#F37F69', opacity: 0.88 },
+            ]}
+          />
+        </Parallax>
+        <div className="relative">
           <Reveal>
-            <p className="max-w-xl text-pretty text-lg leading-relaxed text-creme/85 sm:text-xl">
+            <p className="mb-8 text-label uppercase text-pessego">{site.tagline}</p>
+          </Reveal>
+          <Lines
+            as="h1"
+            lines={['Aprender é', 'criar pontes.']}
+            className="max-w-5xl font-display text-display-hero uppercase text-creme"
+            delay={0.05}
+          />
+          <Reveal delay={0.3}>
+            <p className="mt-10 max-w-xl text-pretty text-lg leading-relaxed text-creme/85 sm:text-xl">
               A Ponte é um mentor pedagógico para famílias que educam os filhos em casa. Quem ensina são vocês. A
               Ponte caminha ao lado.
             </p>
           </Reveal>
-          <Reveal delay={0.1} className="lg:justify-self-end">
-            <CtaButton />
+          <Reveal delay={0.4}>
+            <CtaButton className="mt-10" />
           </Reveal>
         </div>
+      </section>
+
+      {/* Frase que acende com a rolagem */}
+      <section className="mx-auto max-w-7xl px-6 pb-28 sm:px-10 sm:pb-40">
+        <ScrollWords
+          className="font-display text-[clamp(2.5rem,7.5vw,7rem)] uppercase leading-[0.98] text-creme"
+          tokens={[
+            'Pontes',
+            { shape: 'quad', color: '#FF773D' },
+            'entre',
+            'pais',
+            'e',
+            'filhos,',
+            { shape: 'pipa', color: '#EFC7A4' },
+            'entre',
+            'o',
+            'que',
+            'se',
+            'sabe',
+            { shape: 'seta', color: '#DB443A' },
+            'e',
+            'o',
+            'que',
+            'se',
+            'descobre.',
+          ]}
+        />
       </section>
 
       {/* Uma nova forma de aprender */}
@@ -113,8 +138,8 @@ export default function Home() {
           <ShapeCluster
             viewBox="0 0 500 420"
             shapes={[
-              { points: '30,170 300,120 296,380 0,420', color: '#EFC7A4' },
-              { points: '200,60 440,0 500,25 420,300 190,215', color: '#F37F69', opacity: 0.85 },
+              { points: '60,150 320,120 300,360 0,400', color: '#38241F', opacity: 0.9 },
+              { points: '200,40 440,0 500,25 420,300 190,215', color: '#FF773D', opacity: 0.85 },
             ]}
           />
         </Parallax>

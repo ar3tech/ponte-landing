@@ -10,7 +10,7 @@ export function Lines({
   delay = 0,
 }: {
   lines: string[]
-  as?: 'h2' | 'h3' | 'p'
+  as?: 'h1' | 'h2' | 'h3' | 'p'
   className?: string
   delay?: number
 }) {
