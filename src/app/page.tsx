@@ -1,10 +1,9 @@
 import { Lines } from '@/components/Lines'
 import { Logo } from '@/components/Logo'
-import { Marquee } from '@/components/Marquee'
 import { Parallax } from '@/components/Parallax'
 import { ScrollWords } from '@/components/ScrollWords'
 import { Reveal } from '@/components/Reveal'
-import { Halftone, ShapeCluster } from '@/components/Shapes'
+import { ShapeCluster } from '@/components/Shapes'
 import { site } from '@/data/site'
 
 // Tema claro e fundo contínuo: a página toda fica sobre o creme, sem blocos de cor
@@ -190,23 +189,6 @@ export default function Home() {
             </Reveal>
           ))}
         </ul>
-      </section>
-
-      {/* Faixa contínua */}
-      <section className="relative py-16 sm:py-24" aria-label="Pequenas formas. Grandes conexões.">
-        <Parallax speed={80} className="pointer-events-none absolute -right-10 top-0 w-[55vw] max-w-[520px] opacity-[0.12]">
-          <Halftone color="#38241F" id="ht-faixa" />
-        </Parallax>
-        <Marquee className="relative font-display text-[clamp(3.5rem,11vw,11rem)] uppercase leading-[1.15]" baseSpeed={1.6}>
-          <span className="px-[0.25em] text-laranja">Pequenas formas</span>
-          <svg viewBox="0 0 96 100" className="h-[0.6em] w-[0.6em]" aria-hidden="true">
-            <polygon points="4,20 92,4 86,84 0,96" fill="#DB443A" />
-          </svg>
-          <span className="px-[0.25em]">Grandes conexões</span>
-          <svg viewBox="0 0 96 100" className="h-[0.6em] w-[0.6em]" aria-hidden="true">
-            <polygon points="30,0 96,18 76,96 0,70" fill="#F37F69" />
-          </svg>
-        </Marquee>
       </section>
 
       {/* Como pensamos */}
