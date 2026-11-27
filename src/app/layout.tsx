@@ -14,7 +14,7 @@ const title = `${site.name} — ${site.tagline}`
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  themeColor: '#38241F',
+  themeColor: '#FFF5E8',
 }
 
 export const metadata: Metadata = {
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="pt-BR" className={`${display.variable} ${sans.variable}`}>
-      <body className="bg-cacau font-sans text-creme antialiased">
+      <body className="bg-creme font-sans text-cacau antialiased">
         <SmoothScroll />
         {children}
       </body>

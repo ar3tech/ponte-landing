@@ -17,8 +17,8 @@ export default async function Image() {
           flexDirection: 'column',
           alignItems: 'center',
           justifyContent: 'center',
-          background: CACAU,
-          color: CREME,
+          background: CREME,
+          color: CACAU,
           fontFamily: 'Archivo',
           position: 'relative',
         }}
@@ -28,9 +28,9 @@ export default async function Image() {
           <polygon points="1010,180 1200,130 1200,420 990,360" fill="#F37F69" fillOpacity={0.88} />
           <polygon points="0,470 230,440 250,630 0,630" fill="#FF773D" />
         </svg>
-        <LogoSvg width={640} color={CREME} />
-        <div style={{ marginTop: 40, fontSize: 40, color: CREME }}>{site.tagline}</div>
-        <div style={{ position: 'absolute', bottom: 40, left: 60, fontSize: 20, letterSpacing: 4, textTransform: 'uppercase', color: 'rgba(255,245,232,0.6)' }}>
+        <LogoSvg width={640} color={CACAU} />
+        <div style={{ marginTop: 40, fontSize: 40, color: CACAU }}>{site.tagline}</div>
+        <div style={{ position: 'absolute', bottom: 40, left: 60, fontSize: 20, letterSpacing: 4, textTransform: 'uppercase', color: 'rgba(56,36,31,0.55)' }}>
           ponte.wilbetech.com.br
         </div>
       </div>
